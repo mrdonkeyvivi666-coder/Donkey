@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9e5e2"><meta name="description" content="沿着草莓花园的小径，推开小屋的门，来甜驴的厨房一起做甜点。">
+<title>草莓甜心厨房 · 欢迎来到小屋</title><link rel="preload" as="image" href="assets/donkey-shop.png"><link rel="stylesheet" href="entrance.css"><script defer src="entrance.js"></script>
+</head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="door-cutout" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" fill-rule="evenodd" d="M0 0H1V1H0Z M.416 .343V.869H.604V.343Z"/></clipPath></defs></svg>
+<div id="kitchen" aria-label="小屋里的厨房"><iframe src="kitchen.html" title="草莓甜心厨房互动场景" inert></iframe></div>
+<main id="journey" aria-label="沿小径进入甜心小屋"><div id="viewport">
+<div id="outside" aria-hidden="true"><div id="cottage"><img class="cottage-art" src="assets/donkey-shop.png" alt="" fetchpriority="high"><div id="door"><img src="assets/donkey-shop.png" alt=""></div><div id="door-right"><img src="assets/donkey-shop.png" alt=""></div></div></div>
+<div id="welcome"><button id="enter" type="button" aria-label="推门进入厨房" disabled></button><span id="entry-status" hidden></span></div>
+<p id="passage-caption" aria-hidden="true"></p></div></main>
+<button id="return" type="button">← 返回小屋</button>
+<noscript><p>欢迎来到草莓甜心小屋</p><a href="kitchen.html">直接打开厨房</a></noscript>
+</body></html>

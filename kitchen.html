@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草莓甜心厨房</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4d4df}main{height:100svh;display:grid;place-items:center;overflow:hidden}#scene{width:min(100vw,177.68svh);aspect-ratio:1672/941;position:relative;overflow:hidden;container-type:inline-size;isolation:isolate;touch-action:none}img{user-select:none;pointer-events:none}button{position:absolute;border:0;padding:0;background:none;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #c95281;border-radius:8px}.full,.sprite{position:absolute;width:100%;height:100%;inset:0}.sprite{object-fit:contain}.part{position:absolute;object-fit:contain;opacity:0}.blink .eyes,.smile .mouth{opacity:1}.girl .body{position:absolute;inset:0}.prop{cursor:grab}.prop:active{cursor:grabbing}.spark{position:absolute;pointer-events:none;color:#fff3fa;font:bold 3cqw system-ui;text-shadow:0 1px 5px #c74574;animation:float .85s ease-out forwards;z-index:100}@keyframes float{to{transform:translateY(-7cqw) scale(1.25);opacity:0}}@keyframes breathe{50%{transform:scale(1.009,1.017)}}@media(prefers-reduced-motion:reduce){.girl .body{animation:none}.spark{animation:fade .5s forwards}@keyframes fade{to{opacity:0}}}
+</style>
+<main aria-label="草莓甜心厨房"><div id="scene"></div></main>
+<script>
+const scene=document.querySelector('#scene');
+const W=1672,H=941,assets='../草莓甜心厨房-分层素材/';
+const layout=[{"id":"kitchen-item-厨房-补全底图","assetId":"kitchen-asset-厨房-补全底图","x":0,"y":0,"width":1672,"height":941,"rotation":0,"hidden":false,"locked":true,"name":"厨房-补全底图","z":1},{"id":"kitchen-item-甜驴","assetId":"kitchen-asset-甜驴","x":540,"y":138,"width":655,"height":655,"rotation":0,"hidden":false,"locked":false,"name":"甜驴","z":2},{"id":"kitchen-item-小驴","assetId":"kitchen-asset-小驴","x":81.39864095052081,"y":398.6353825928396,"width":478,"height":478,"rotation":0,"hidden":false,"locked":false,"name":"小驴","z":3},{"id":"kitchen-item-格纹桌布","assetId":"kitchen-asset-格纹桌布","x":193.4275908017869,"y":720.5724091982132,"width":380,"height":177,"rotation":0,"hidden":false,"locked":false,"name":"格纹桌布","z":4},{"id":"kitchen-item-前景桌沿","assetId":"kitchen-asset-前景桌沿","x":1.1618993082020665,"y":0,"width":1672,"height":941,"rotation":0,"hidden":false,"locked":false,"name":"前景桌沿","z":5},{"id":"kitchen-item-大蛋糕","assetId":"kitchen-asset-大蛋糕","x":-7.664332444105668,"y":669.6473898125213,"width":274,"height":204,"rotation":0,"hidden":false,"locked":false,"name":"大蛋糕","z":6},{"id":"kitchen-item-草莓","assetId":"kitchen-asset-草莓","x":347,"y":749,"width":101,"height":83,"rotation":0,"hidden":false,"locked":false,"name":"草莓","z":7},{"id":"kitchen-item-搅拌盆","assetId":"kitchen-asset-搅拌盆","x":538.3527511967443,"y":712.9122280127272,"width":194.86697867389427,"height":127.79319978251762,"rotation":0,"hidden":false,"locked":false,"name":"搅拌盆","z":8},{"id":"kitchen-item-打蛋器","assetId":"kitchen-asset-打蛋器","x":609.628103364774,"y":612.1038613254785,"width":132,"height":168,"rotation":0,"hidden":false,"locked":false,"name":"打蛋器","z":9},{"id":"kitchen-item-小蛋糕","assetId":"kitchen-asset-小蛋糕","x":850.8381698318937,"y":697.2656914935849,"width":221,"height":130,"rotation":0,"hidden":false,"locked":false,"name":"小蛋糕","z":10},{"id":"kitchen-item-草莓餐盘","assetId":"kitchen-asset-草莓餐盘","x":1055.6354517329355,"y":742.3723894197225,"width":189.88017299663895,"height":96.71466755436282,"rotation":0,"hidden":false,"locked":false,"name":"草莓餐盘","z":11},{"id":"kitchen-item-牛奶盒","assetId":"kitchen-asset-牛奶盒","x":1328.984022016892,"y":702.0892298622998,"width":110.37324702210687,"height":138.1595189997002,"rotation":0,"hidden":false,"locked":false,"name":"牛奶盒","z":12},{"id":"kitchen-item-厨房秤","assetId":"kitchen-asset-厨房秤","x":1429.6963906190463,"y":633.2783455051043,"width":143.2168289672508,"height":203.2238802105123,"rotation":0,"hidden":false,"locked":false,"name":"厨房秤","z":13},{"id":"kitchen-item-玻璃罐","assetId":"kitchen-asset-玻璃罐","x":1553.9414088965104,"y":722.5634143473887,"width":100.0348612802532,"height":147.63209366359948,"rotation":0,"hidden":false,"locked":false,"name":"玻璃罐","z":14},{"id":"kitchen-item-红色爱心糖","assetId":"kitchen-asset-红色爱心糖","x":1245.1915809197155,"y":786.0168043513931,"width":51,"height":40,"rotation":0,"hidden":false,"locked":false,"name":"红色爱心糖","z":15},{"id":"kitchen-item-巧克力爱心糖","assetId":"kitchen-asset-巧克力爱心糖","x":285.34708129552007,"y":773.4684787326388,"width":58,"height":45,"rotation":0,"hidden":false,"locked":false,"name":"巧克力爱心糖","z":16},{"id":"kitchen-item-粉色爱心糖","assetId":"kitchen-asset-粉色爱心糖","x":807.4926314521935,"y":774.6593970322027,"width":41,"height":35,"rotation":0,"hidden":false,"locked":false,"name":"粉色爱心糖","z":17},{"id":"kitchen-item-鸡蛋盒","assetId":"kitchen-asset-鸡蛋盒","x":704.7523792132455,"y":780.5141637952023,"width":197,"height":92,"rotation":0,"hidden":false,"locked":false,"name":"鸡蛋盒","z":18}];
+const sourceAssets={"ChatGPT 图像 2026年10月30日 21_14_34.png":"assets/6226d5e6879d9a7b6987.png","01-教程选题招牌.png":"assets/127b0198f55b2b52ce33.png","02-粉白遮阳棚.png":"assets/860ee0318b841acb93db.png","03-网页外框.png":"assets/0d21fc3008806466d29a.png","04-甜驴角色.png":"assets/347280681e62dc55e400.png","05-欧式茶杯.png":"assets/caf2b13afde268a57e4e.png","06-草莓蛋糕餐盘.png":"assets/794d2cbe0d4196b87308.png","07-蝴蝶结餐具.png":"assets/7cff1dea094ad9486268.png","08-选题笔记本面板.png":"assets/bfb451e34cb7755b8c08.png","09-粉色按钮.png":"assets/8c26f385b92fe9e3689e.png","10-蕾丝导航标签.png":"assets/32a4598bc6b4138e0ed4.png","11-蕾丝内容面板.png":"assets/f57dd04b91572a2424c5.png","12-爱心蝴蝶结装饰.png":"assets/31e3c2c67cb64d8073b8.png","厨房-补全底图":"assets/9a5d76b21cc8f73bf76a.png","甜驴":"assets/5cfb27c53021ef95c6ff.png","小驴":"assets/7ca9f25efce2885daef0.png","格纹桌布":"assets/1c18690ec111148c1e25.png","大蛋糕":"assets/9c5d60de35f8ec152d90.png","草莓":"assets/1795543ea6e70124e3fd.png","搅拌盆":"assets/833da526f8e7d3bd5625.png","打蛋器":"assets/3c2ecc61a162024d2ae9.png","小蛋糕":"assets/409964cc0faa9a64f628.png","草莓餐盘":"assets/5a1b33d287a73d6c3d4c.png","牛奶盒":"assets/a1685d6e90a9b284b8a0.png","厨房秤":"assets/06f8f33cf0df0382670e.png","鸡蛋盒":"assets/1e1a16c9ba72fc28ef97.png","玻璃罐":"assets/9bc6141a79ed5f093e97.png","红色爱心糖":"assets/e471d0afbb8ce5dbfc0c.png","巧克力爱心糖":"assets/813c0e8b8cae31ad4ccf.png","粉色爱心糖":"assets/824d4c64b88e068db62d.png","前景桌沿":"assets/f9f62ef7719b7431c153.png"};
+const animationAssets={"冰箱-关闭门":"assets/80aa70efcb98f849e43c.png","冰箱-内景":"assets/1bc591835a6a4383a9cd.png","冰箱-打开门":"assets/a9cd6f90f7ca3d68a078.png","前景桌沿":"assets/f9f62ef7719b7431c153.png","厨房-冰箱内景补绘参考":"assets/57a939b5d13cb15d9292.png","奶油-初始":"assets/a21199ffea633625a894.png","奶油-搅拌":"assets/1337e1c3c02cf18228be.png","小驴-完整身体":"assets/7ca9f25efce2885daef0.png","小驴-探头":"assets/fd78c0811d161619caf5.png","打蛋器":"assets/99373aacc4fa0dc0b737.png","搅拌碗-前沿":"assets/4bf120a39fc364416cb6.png","搅拌碗-后层":"assets/1f08434ebc91d61aad9c.png","甜驴-吃东西":"assets/6771b51b08a5823963a9.png","甜驴-睁眼":"assets/025c7f31309096dc3baa.png","甜驴-闭眼笑":"assets/45009f3659095ea40a7b.png"};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const image=(name,cls='sprite')=>Object.assign(new Image(),{src:sourceAssets[name],alt:'',className:cls,draggable:false});
+function place(el,x,y,w,h){Object.assign(el.style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});}
+function animate(el,frames,duration){if(!reduced.matches)el.animate(frames,{duration,easing:'ease-in-out'});}
+function spark(x,y,symbol){
+ const el=document.createElement('span');el.className='spark';el.textContent=symbol;place(el,x,y,48,48);scene.append(el);el.onanimationend=()=>el.remove();
+}
+function button(name,x,y,w,h,z,cls=''){
+ const el=document.createElement('button');el.type='button';el.setAttribute('aria-label',name);el.className=cls;el.style.zIndex=z;place(el,x,y,w,h);scene.append(el);return el;
+}
+scene.append(image('厨房-补全底图','full'));
+const edge=image('前景桌沿','full');edge.style.zIndex=80;scene.append(edge);
+const extra=(name,cls='sprite')=>Object.assign(new Image(),{src:animationAssets[name],alt:'',className:cls,draggable:false});
+const girl=button('摸摸甜驴，也可以喂食',540,138,655,655,2,'girl');
+const body=document.createElement('span');body.className='body';girl.append(body);
+
+const expressionCanvas=document.createElement('canvas');
+expressionCanvas.width=887;expressionCanvas.height=887;
+expressionCanvas.className='sprite';body.append(expressionCanvas);
+const context=expressionCanvas.getContext('2d');
+const originalPortrait=image('甜驴');
+const expressionFrames=["assets/18cb18b5388d3c4f6902.png","assets/645b2871cc5ea8ce8ed5.png"].map(src=>Object.assign(new Image(),{src}));
+let faceIndex=0,faceTimer;
+function drawExpression(){
+ if(!originalPortrait.complete||!originalPortrait.naturalWidth)return;
+ const frame=faceIndex ? expressionFrames[faceIndex-1] : null;
+ const ready=frame&&frame.complete&&frame.naturalWidth;
+ context.clearRect(0,0,887,887);
+ context.drawImage(originalPortrait,0,0,887,887);
+ if(ready){
+  context.save();
+  context.beginPath();
+  // Include both original eyes, lashes and mouth, with a margin around them.
+  context.ellipse(511,357,154,105,-.22,0,Math.PI*2);
+  context.clip();
+  // Replace this region; transparent pixels must not reveal the awake face.
+  context.clearRect(0,0,887,887);
+  context.drawImage(frame,0,0,887,887);
+  context.restore();
+ }
+}
+originalPortrait.onload=drawExpression;
+expressionFrames.forEach(frame=>frame.onload=drawExpression);
+function expression(index,duration){
+ clearTimeout(faceTimer);
+ faceIndex=index;drawExpression();
+ faceTimer=setTimeout(()=>{faceIndex=0;drawExpression();},duration);
+}
+drawExpression();
+setInterval(()=>{if(!document.hidden&&!reduced.matches&&faceIndex===0)expression(1,140);},4900);
+girl.onclick=()=>{expression(1,700);spark(863,260,'♡');};
+const pet=button('点击小驴露出身体',57,351,478,478,3);
+const petArt=extra('小驴-完整身体');pet.append(petArt);
+pet.style.clipPath='inset(0 0 20% 0)';
+pet.style.transition=reduced.matches?'none':'transform 420ms ease, clip-path 420ms ease';
+let petUp=false,petTimer;
+function petReact(feed=false){
+ petUp=feed||!petUp;
+ clearTimeout(petTimer);
+ pet.style.transform=petUp?'translateY(-12%)':'none';
+ pet.style.clipPath=petUp?'inset(0 0 8% 0)':'inset(0 0 20% 0)';
+ if(feed){petTimer=setTimeout(()=>{petUp=false;pet.style.transform='none';pet.style.clipPath='inset(0 0 20% 0)';},1100);}
+ spark(286,545,feed?'♡':'✦');
+}
+pet.onclick=()=>petReact();
+const fridge=button('打开冰箱',1503,91,169,441,4);
+const fridgeInside=extra('冰箱-内景'),fridgeDoor=extra('冰箱-打开门');
+fridgeInside.style.cssText='inset:-5% auto auto 50%;width:auto;height:110%;max-width:none;transform:translateX(-50%);clip-path:inset(0 32.5%)';
+fridgeDoor.style.cssText='inset:-5% auto auto 100%;width:auto;height:110%;max-width:none;transform:translateX(-16%);transform-origin:16% center';
+fridge.append(fridgeInside,fridgeDoor);
+fridgeInside.hidden=fridgeDoor.hidden=true;
+fridge.onclick=()=>{
+ const opening=fridgeInside.hidden;
+ fridgeInside.hidden=fridgeDoor.hidden=!opening;
+ fridge.setAttribute('aria-label',opening?'关闭冰箱':'打开冰箱');
+ fridge.setAttribute('aria-expanded',String(opening));
+ scene.style.overflow=opening?'visible':''; scene.style.transform=opening?'translateX(-6%) scale(.87)':''; if(opening)animate(fridgeDoor,[{transform:'translateX(-16%) scaleX(0)'},{transform:'translateX(-16%) scaleX(1)'}],300);
+};
+const props=layout.filter(i=>!['厨房-补全底图','前景桌沿','甜驴','小驴'].includes(i.name)).map(i=>[i.name,i.x,i.y,i.width,i.height]);
+let states={}, whiskDocked=false, mixing=false, creamFrames=[];
+const key='strawberry-kitchen-layout-144';
+states={};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(states));}catch{}};
+const controls=new Map();let stack=10;
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+for(const [name,x,y,w,h] of props){
+ const el=button(name+'，可拖动或用方向键移动',x,y,w,h,++stack,'prop');
+  const art=image(name);el.append(art);
+ if(name==='搅拌盆' && false){
+  const back=extra('搅拌碗-后层'),front=extra('搅拌碗-前沿');
+  creamFrames=['奶油-初始','奶油-搅拌'].map(n=>extra(n));
+  for(const frame of creamFrames)frame.style.cssText='inset:1% 7% auto;width:86%;height:82%';
+    back.style.clipPath='polygon(5% 41%,9% 36%,17% 32%,32% 29%,50% 29%,70% 31%,85% 35%,94% 40%,98% 46%,96% 52%,92% 58%,86% 64%,75% 69%,61% 73%,40% 73%,24% 69%,13% 62%,8% 54%)';
+  for(const frame of creamFrames) frame.style.clipPath='polygon(3% 62%,7% 53%,16% 45%,27% 41%,41% 38%,51% 33%,56% 27%,62% 31%,67% 37%,80% 41%,92% 49%,98% 59%,97% 66%,87% 73%,72% 77%,48% 79%,25% 77%,11% 72%)';
+  front.style.cssText='inset:0;z-index:1;clip-path:polygon(4% 41%,7% 47%,15% 51%,28% 54%,49% 56%,68% 54%,85% 50%,94% 45%,96% 41%,97% 47%,94% 55%,87% 63%,77% 68%,64% 71%,42% 72%,26% 68%,15% 62%,8% 54%)';
+  el.replaceChildren(back,...creamFrames,front);creamFrames[1].hidden=true;
+ }
+ let state={x,y},drag,attached=null;
+ function draw(){
+  const scale=attached?.scale||1;
+  place(el,state.x,state.y,w*scale,h*scale);
+ }
+ function restore(){el.style.clipPath='';state={x,y};attached=null;draw();}
+ function move(nx,ny){state={x:clamp(nx,0,W-w),y:clamp(ny,0,H-h)};attached=null;draw();}
+ function persist(){states[name]=state;save();}
+ const saved=states[name];if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))move(saved.x,saved.y);
+ controls.set(name,{el,w,h,get:()=>state,restore,dock:()=>{const b=controls.get('搅拌盆').get();move(b.x+42,b.y-55);el.style.zIndex=Number(controls.get('搅拌盆').el.style.zIndex)+1;el.style.clipPath='';},follow:()=>{
+   if(!attached)return;
+   const cake=controls.get(attached.name),pos=cake.get();
+   state={x:pos.x+cake.w*.43,y:pos.y+cake.h*.13-h*.35};draw();
+ }});
+ function onMove(nx,ny){if(name==='打蛋器'){whiskDocked=false;el.style.clipPath='';}move(nx,ny);controls.get('草莓')?.follow();if(name==='搅拌盆'&&whiskDocked)controls.get('打蛋器')?.dock();}
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  const box=scene.getBoundingClientRect();drag={id:e.pointerId,cx:e.clientX,cy:e.clientY,x:state.x,y:state.y,scale:W/box.width};
+  el.setPointerCapture(e.pointerId);el.style.zIndex=Math.min(++stack,75);
+ };
+ el.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
+  if(Math.hypot(dx,dy)>3)drag.moved=true;
+  if(drag.moved)onMove(drag.x+dx*drag.scale,drag.y+dy*drag.scale);
+ };
+ el.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const moved=drag.moved;drag=null;
+  if(!moved){
+      if(name==='打蛋器'&&whiskDocked&&!mixing){
+    mixing=true;
+    animate(art,[{transform:'none'},{transform:'rotate(-13deg)'},{transform:'rotate(12deg)'},{transform:'rotate(-13deg)'},{transform:'none'}],850);
+    if(creamFrames.length){creamFrames[0].hidden=true;creamFrames[1].hidden=false;}
+    setTimeout(()=>{if(creamFrames.length){creamFrames[0].hidden=false;creamFrames[1].hidden=true;}mixing=false;},850);
+   }else if(name==='打蛋器'||name==='搅拌盆')animate(art,[{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(8deg)'},{transform:'none'}],520);
+   return;
+  }
+  const box=scene.getBoundingClientRect(),cx=(e.clientX-box.left)/box.width*W,cy=(e.clientY-box.top)/box.height*H;
+    if(name==='打蛋器'){
+   const bowl=controls.get('搅拌盆'),b=bowl.get();
+   if(cx>=b.x-30&&cx<=b.x+bowl.w+30&&cy>=b.y-70&&cy<=b.y+bowl.h){whiskDocked=true;controls.get(name).dock();}
+  }
+  if(['草莓','大蛋糕','小蛋糕','草莓餐盘','红色爱心糖','巧克力爱心糖','粉色爱心糖'].includes(name)&&Math.abs(cx-930)<82&&Math.abs(cy-441)<80){
+   restore();expression(2,800);spark(917,433,'♡');animate(art,[{opacity:0},{opacity:0,offset:.55},{opacity:1}],650);persist();return;
+  }
+  if(name==='草莓'){
+   if(Math.abs(cx-282)<105&&Math.abs(cy-600)<85){
+    restore();petReact(true);animate(art,[{opacity:0},{opacity:0,offset:.55},{opacity:1}],650);
+   }else{
+    for(const target of ['大蛋糕','小蛋糕']){
+     const cake=controls.get(target),pos=cake.get();
+     if(cx<pos.x||cx>pos.x+cake.w||cy<pos.y-35||cy>pos.y+cake.h*.7)continue;
+     attached={name:target,scale:.65};controls.get(name).follow();spark(cx,cy,'♡');break;
+    }
+   }
+  }
+  animate(art,[{transform:'scale(1.08)'},{transform:'scale(.96)'},{transform:'none'}],230);persist();
+ };
+ el.onlostpointercapture=()=>{if(drag?.moved)persist();drag=null;};
+ el.ondblclick=()=>{restore();persist();};
+ el.onkeydown=e=>{
+  const d={ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,-9],ArrowDown:[0,9]}[e.key];
+  if(d){e.preventDefault();onMove(state.x+d[0],state.y+d[1]);persist();}
+  if(e.key==='Home'){e.preventDefault();restore();persist();}
+ };
+}
+const reset=button('恢复桌面摆放',1612,881,45,45,95);
+reset.style.cssText+=';color:#9c4663;background:#fff9;border-radius:50%';
+reset.innerHTML='<svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>';
+reset.onclick=()=>{whiskDocked=false;for(const control of controls.values())control.restore();states={};stack=10;let z=stack;for(const {el} of controls.values())el.style.zIndex=++z;stack=z;save();};
+
+
+const nameToElement=new Map([['甜驴',girl],['小驴',pet],['前景桌沿',edge],['厨房-补全底图',scene.querySelector('img.full')]]);
+for(const [name,control] of controls)nameToElement.set(name,control.el);
+function applyLayout(){
+ for(const item of layout){
+  const el=nameToElement.get(item.name);
+  if(!el)continue;
+  place(el,item.x,item.y,item.width,item.height);
+  el.hidden=Boolean(item.hidden);
+  el.style.zIndex=item.z;
+  el.style.rotate=item.rotation+'deg';
+ }
+}
+petArt.src=sourceAssets['小驴'];
+applyLayout();
+const originalReset=reset.onclick;
+reset.onclick=()=>{originalReset();applyLayout();};
+
+</script></html>
+
+
+
