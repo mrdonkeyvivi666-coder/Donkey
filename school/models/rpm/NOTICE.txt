@@ -1,0 +1,19 @@
+Ready Player Me avatar assets
+=============================
+
+Base character bodies, hairstyles, face textures and outfits in this folder are
+derived from Ready Player Me (https://readyplayer.me) sample avatars (Wolf3D) and
+open-source projects embedding Ready Player Me sample avatars.
+
+Ready Player Me avatars may be used for free in games and apps (including
+commercial games) under the Ready Player Me Avatar Terms:
+https://readyplayer.me/terms
+
+Restrictions to keep in mind:
+- Do NOT resell or distribute the raw avatar model files as standalone assets.
+- Distribute them only as embedded, non-extractable parts of the game/application
+  where players/users experience them as characters.
+
+Hairstyles in hair-pack.glb are consolidated from Ready Player Me sample avatar
+hair meshes into a single rig-independent hair library for runtime attachment
+to the Head bone.
