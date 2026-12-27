@@ -9,11 +9,12 @@
 <meta name="theme-color" content="#060d10">
 <meta name="format-detection" content="telephone=no">
 <title>校规第零条 · 手机横屏版</title>
+<link rel="stylesheet" href="./assets/mobile.css">
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none}
   canvas{display:block}
   #fade-overlay{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
-  #rotate-tip{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#060d10;color:#a7f0c8;font:16px sans-serif;z-index:9999;text-align:center;padding:24px;box-sizing:border-box}
+  #rotate-tip{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(145deg,#0d1517,#060a0c);color:#ece6d8;font:14px "Microsoft YaHei",sans-serif;letter-spacing:2px;z-index:9999;text-align:center;padding:24px;box-sizing:border-box;border-top:2px solid rgba(211,177,105,0.7)}
   @media (orientation: portrait) and (pointer: coarse) { #rotate-tip{display:flex} }
 </style>
 </head>
