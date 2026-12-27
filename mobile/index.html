@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#060d10">
+<meta name="format-detection" content="telephone=no">
+<title>校规第零条 · 手机横屏版</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none}
+  canvas{display:block}
+  #fade-overlay{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+  #rotate-tip{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#060d10;color:#a7f0c8;font:16px sans-serif;z-index:9999;text-align:center;padding:24px;box-sizing:border-box}
+  @media (orientation: portrait) and (pointer: coarse) { #rotate-tip{display:flex} }
+</style>
+</head>
+<body>
+
+    <div id="game-root"></div>
+
+    <div id="vignette" class="screen-fx"></div>
+    <div id="tension-frame" class="screen-fx"></div>
+    <div id="damage-flash" class="screen-fx"></div>
+    <div id="low-hp" class="screen-fx"></div>
+    <div id="grain" class="screen-fx"></div>
+    <div id="blast-flash" class="blast-flash"></div>
+
+    <div id="hud" class="hud hidden">
+      <section class="objective-panel glass-panel">
+        <div class="panel-kicker"><span class="status-dot"></span>当前目标 <span id="location-label">高三(2)班</span></div>
+        <div id="objective-text" class="objective-text">拿到门禁卡（美术教室找班长）或强行破坏楼梯间铁门，从楼梯间逃离</div>
+        <div id="objective-sub" class="objective-sub">美术教室位于东侧 · 楼梯间在走廊北端（铁门后）</div>
+        <div id="bag-tracker" class="bag-tracker hidden"></div>
+        <div id="incident-box" class="incident-box hidden">
+          <div class="incident-head"><span>警情响应</span><b id="incident-level">Lv.0</b></div>
+          <div id="incident-detail" class="incident-detail">警力 0 · 消防 0</div>
+        </div>
+      </section>
+
+      <section class="status-panel glass-panel">
+        <div class="disorder-line">
+          <span class="muted-label">失序状态</span>
+          <span id="disorder-badge" class="disorder-badge stage-0">平静</span>
+        </div>
+        <div id="keycard-badge" class="keycard-badge hidden">
+          <span class="card-icon"><i></i></span>
+          <span>已取得门禁卡</span>
+        </div>
+        <div id="door-status" class="door-status">北侧铁门：锁闭</div>
+      </section>
+
+      <div id="crosshair" class="crosshair">
+        <i class="c-top"></i><i class="c-right"></i><i class="c-bottom"></i><i class="c-left"></i><b></b>
+      </div>
+      <div id="hitmarker" class="hitmarker">×</div>
+      <div id="context-prompt" class="context-prompt hidden"></div>
+      <div id="police-warning" class="police-warning hidden"></div>
+
+      <section class="vitals-panel glass-panel">
+        <div class="vital-row">
+          <span class="vital-label">生命</span>
+          <div class="bar hp-bar"><i id="hp-fill"></i></div>
+          <span id="hp-text" class="vital-value">100</span>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label">体力</span>
+          <div class="bar stamina-bar"><i id="stamina-fill"></i></div>
+          <span id="stamina-text" class="vital-value">100</span>
+        </div>
+        <div class="stance-line">
+          <span id="stance-text">站立 · 呼吸平稳</span>
+          <span id="flashlight-state">手电：开</span>
+        </div>
+      </section>
+
+      <section id="inventory" class="inventory" aria-label="物品栏">
+        <div class="inv-slot selected" data-slot="0">
+          <span class="slot-key">1</span><div class="slot-icon"></div><div class="slot-name">空</div>
+          <div class="slot-bar"><i></i></div>
+        </div>
+        <div class="inv-slot" data-slot="1">
+          <span class="slot-key">2</span><div class="slot-icon"></div><div class="slot-name">空</div>
+          <div class="slot-bar"><i></i></div>
+        </div>
+        <div class="inv-slot" data-slot="2">
+          <span class="slot-key">3</span><div class="slot-icon"></div><div class="slot-name">空</div>
+          <div class="slot-bar"><i></i></div>
+        </div>
+        <div class="inv-slot" data-slot="3">
+          <span class="slot-key">4</span><div class="slot-icon"></div><div class="slot-name">空</div>
+          <div class="slot-bar"><i></i></div>
+        </div>
+      </section>
+
+      <section class="equipped-panel glass-panel">
+        <div id="equipped-name" class="equipped-name">空手</div>
+        <div id="equipped-desc" class="equipped-desc">左键推击 · 右键推开</div>
+        <div class="quick-keys">E 互动　F 手电　Q 投掷　H 帮助</div>
+      </section>
+
+      <div id="dialogue" class="dialogue hidden">
+        <div id="dialogue-speaker" class="dialogue-speaker">班长</div>
+        <div id="dialogue-text" class="dialogue-text"></div>
+      </div>
+      <div id="toasts" class="toasts"></div>
+      <div id="bark-banner" class="bark-banner hidden"></div>
+    </div>
+
+    <aside id="help-panel" class="help-panel glass-panel hidden">
+      <div class="help-title">操作与生存提示 <span>H 关闭</span></div>
+      <div class="help-grid">
+        <div><kbd>WASD</kbd> 移动</div><div><kbd>Shift</kbd> 奔跑（高噪声）</div>
+        <div><kbd>C</kbd> 蹲伏（降低视角与脚步声）</div><div><kbd>鼠标</kbd> 转向观察</div>
+        <div><kbd>左键</kbd> 攻击 / 使用物品</div><div><kbd>右键</kbd> 重击 / 特殊使用</div>
+        <div><kbd>Q</kbd> 投掷当前物品</div><div><kbd>1-4 / 滚轮</kbd> 切换物品栏</div>
+        <div><kbd>E</kbd> 拾取 / 对话 / 开关门 / 逃离</div><div><kbd>F</kbd> 开关手电筒</div>
+        <div><kbd>J</kbd> 线索本与传闻链</div><div><kbd>R</kbd> 操场铜哨（获得后）</div>
+        <div><kbd>Space</kbd> 跨栏与低矮障碍</div><div><kbd>V</kbd> 查看准星对准者的心声</div>
+      </div>
+      <ul class="help-tips">
+        <li>和 NPC 交谈时他会停在原地，结束对话才恢复走动；先闲聊再试探，多聊几轮才肯交底。对准普通学生可看到简短心声，对准其他人按 V 或点提示查看心声。</li>
+        <li>拖把距离远、击退强；右键宽幅推扫很响但很管用。</li>
+        <li>随身听放在或扔到远处可引开循声者；红墨水会让踩过的敌人留下脚印。</li>
+        <li>灭火器能持续喷射推退并减速敌人。三角尺快，但很容易损坏。</li>
+        <li>班长在美术教室。攻击班长会让她倒下并掉落门禁卡，但会推高失序并记下“误伤”。</li>
+        <li>黑色电脑包：左键设置倒计时、递给附近 NPC 或放在地上；右键抡包钝击；Q 投掷砸中人可交接。</li>
+        <li>学生接到包可能转手，导员会没收带回办公室；定时包在脚边可按 E 提前解除。</li>
+        <li>爆炸会推高警情（独立 HUD）、引发火点与浓烟，引来警察搜楼和消防员灭火搜救。</li>
+        <li>警察近身会警告并实施控制：空手/蹲下配合可缓和，逃跑或 Space 可挣脱；重伤可靠近消防员按 E 撤离。</li>
+        <li>失序达到阈值时黑板会说谎，达到 50 会引来巡查老师。铁门既能刷卡也能砸开，也能用爆炸削弱。</li>
+      </ul>
+    </aside>
+
+    <div id="start-overlay" class="overlay">
+      <div class="menu-card start-card">
+        <div class="title-seal">夜间留校 · 异常规则档案 00</div>
+        <h1>《校规第零条》</h1>
+        <div class="subtitle">第一人称 3D 原型 <span>/</span> 它们正在听</div>
+        <p class="premise">
+          晚自习后的教学楼没有出口广播里的那盏绿灯。黑板上的字正在改，走廊里的“同学”比你多出一个。<br />
+          去<strong>美术教室</strong>找班长拿<strong>门禁卡</strong>，或带着武器去北侧<strong>楼梯间</strong>把铁门砸开——只要别把整栋楼都叫醒。
+        </p>
+        <div class="route-grid">
+          <div class="route-card"><b>01 · 找人还是伤人</b><span>班长最初是善意的。交谈能拿到门禁卡；误伤她也能拿到，但学校会记住。</span></div>
+          <div class="route-card"><b>02 · 声音会走路</b><span>奔跑、挥击、碎裂与随身听都会引来东西。失序越高，规则越不可信。</span></div>
+          <div class="route-card"><b>03 · 四层操场 / 十种结局</b><span>电梯或楼梯探索 1～4 楼与操场。门卡、铁门强攻、第零条、爆炸破门、提前拆弹、警察带离与消防救援。</span></div>
+        </div>
+        <div class="controls-title">操作说明</div>
+        <div class="start-controls">
+          <div><kbd>W A S D</kbd><span>移动</span></div>
+          <div><kbd>Shift</kbd><span>奔跑 / 消耗体力</span></div>
+          <div><kbd>C</kbd><span>蹲伏 / 更安静</span></div>
+          <div><kbd>鼠标</kbd><span>观察四周</span></div>
+          <div><kbd>左键</kbd><span>攻击 / 使用物品</span></div>
+          <div><kbd>右键</kbd><span>重击 / 推扫 / 特殊使用</span></div>
+          <div><kbd>E</kbd><span>互动 / 拾取 / 对话 / 逃离</span></div>
+          <div><kbd>F</kbd><span>开关手电筒</span></div>
+          <div><kbd>Q</kbd><span>投掷手中物品</span></div>
+          <div><kbd>1–4 / 滚轮</kbd><span>选择物品栏</span></div>
+          <div><kbd>H</kbd><span>开关帮助面板</span></div>
+          <div><kbd>J</kbd><span>线索本与传闻链</span></div>
+          <div><kbd>V</kbd><span>查看对准者心声</span></div>
+          <div><kbd>R / Space</kbd><span>操场铜哨 / 跨栏</span></div>
+          <div><kbd>Esc</kbd><span>释放鼠标并暂停</span></div>
+        </div>
+        <button id="start-btn" class="primary-btn" type="button">开始游戏</button>
+        <div class="menu-footnote">点击后锁定鼠标并启动 WebAudio 合成音效 · 建议佩戴耳机 · 全程程序化生成，无外部素材</div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="menu-card compact-card">
+        <div class="title-seal">指针锁定已解除</div>
+        <h2>游戏已暂停</h2>
+        <p>教学楼里的时间暂时停住了。点击继续将重新锁定鼠标并恢复声音。</p>
+        <div class="pause-mini-controls">WASD 移动 · Shift 奔跑 · C 蹲伏 · E 互动 · 左/右键使用 · Q 投掷 · H 帮助</div>
+        <button id="resume-btn" class="primary-btn" type="button">继续游戏</button>
+        <button class="secondary-btn restart-btn" type="button">重新开始</button>
+      </div>
+    </div>
+
+    <div id="death-overlay" class="overlay hidden">
+      <div class="menu-card compact-card end-card death-card">
+        <div class="title-seal red-seal">考勤记录：缺席</div>
+        <h2>你成为了校规的一部分</h2>
+        <p id="death-text">黑暗里的脚步停了下来，而你的位置被写进了新的值日表。</p>
+        <div id="death-stats" class="end-stats"></div>
+        <button class="primary-btn restart-btn" type="button">重新开始</button>
+      </div>
+    </div>
+
+    <div id="victory-overlay" class="overlay hidden">
+      <div class="menu-card compact-card end-card victory-card">
+        <div id="victory-tag" class="title-seal">出口档案已记录</div>
+        <h2 id="victory-title">结局</h2>
+        <p id="victory-text"></p>
+        <div id="victory-stats" class="end-stats"></div>
+        <button class="primary-btn restart-btn" type="button">重新开始</button>
+      </div>
+    </div>
+
+    
+  
+<div id="rotate-tip"><div style="font-size:22px;font-weight:bold">《校规第零条》手机横屏版</div><div>请将手机横过来游玩<br>左手摇杆移动 · 右手滑动转视角</div></div>
+<script src="./assets/mobile.js"></script>
+</body>
+</html>
